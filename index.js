@@ -21,13 +21,12 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                 alert('First you need to press the new deck button')
             }else{
                 const cards = data.cards;
-                // console.log(cards)
+                // console.log(cards);
                 for(let i = 0; i < cardSpans.length; i++){
                     cardSpans[i].innerHTML = `
                         <img src="${cards[i].image}"/>
                     `
                 }
-                
             }
             
         })
