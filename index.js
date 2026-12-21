@@ -10,7 +10,7 @@ function handleClick() {
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick)
-
+const  cardSpans = document.getElementsByClassName('card');
 document.getElementById('draw-2-cards').addEventListener('click', function(){
     // console.log('What are you doing, dude?')
     let html = ''
@@ -20,15 +20,16 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
             if(!deckId){
                 alert('First you need to press the new deck button')
             }else{
-                // console.log(data)
                 const cards = data.cards;
-                cards.forEach( card => {
-                    html += `
-                        <img src="${card.image}"/>
+                // console.log(cards)
+                for(let i = 0; i < cardSpans.length; i++){
+                    cardSpans[i].innerHTML = `
+                        <img src="${cards[i].image}"/>
                     `
-                })
+                }
+                
             }
-            cardsContainer.innerHTML = html
+            
         })
 
         
@@ -37,7 +38,9 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
 /**
  * Challenge:
  * 
- * Display the images of the 2 cards you drew in the browser.
- * Probably best to use `innerHTML` to insert a couple <img> elements
- * on the page.
+ * Place each of the cards we draw into its respective card-slot
+ * Hint: consider using element.children in the DOM instead of
+ * giving each card-slot its own unique ID
+ * 
+ * https://developer.mozilla.org/en-US/docs/Web/API/Element/children
  */
