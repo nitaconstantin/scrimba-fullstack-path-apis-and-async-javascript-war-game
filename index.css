@@ -2,3 +2,71 @@ html, body {
     margin: 0;
     padding: 0;
 }
+
+body{
+    display: flex;
+    align-items: center;
+}
+
+#wrapper{
+    background-image: url('./img/table.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 400px;
+    margin: 0 auto;
+    height: 85vh;
+    position: relative;
+    z-index: 1
+   
+
+}
+
+
+
+#new-deck{
+    position: absolute;
+    top: .25rem; 
+    left: 0;
+    z-index: 2;
+    background: yellow;
+    color: #222;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#draw-2-cards{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+    padding: 1rem 0;
+    text-align: center;
+    background-color: yellow;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cards-container{
+    height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
+img{
+    width: 100px;
+    height: 150px;
+}
+
+.card{
+    width: 100px;
+    height: 150px;
+    border-radius: 5px;
+    border: 1px solid #000;
+}
