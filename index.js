@@ -37,14 +37,21 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                         <img src="${cards[i].image}"/>
                     `
                 }
+                determineCardWinner(data.cards[0], data.cards[1]);
 
                 if(data.remaining === 0){
                     document.getElementById('draw-2-cards').disabled = true;
+                    
+                    const winner = computerScore > userScore ? 'computer wins the game'
+                                : computerScore < userScore ? 'user wins the game'
+                                : "It's a tie"  
+                    
+                    gameStatus.textContent = winner                                               
                 }
 
                
 
-                determineCardWinner(data.cards[0], data.cards[1]);
+                
             }
             
         })
@@ -68,7 +75,7 @@ function determineCardWinner(card1, card2){
         userText.textContent = `User score: ${userScore}`
     }
     // console.log(cardWinner);  
-    gameStatus.textContent = cardWinner;  
+    
 
 }
 
