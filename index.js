@@ -6,6 +6,7 @@ let computerScore= 0;
 let userScore = 0;
 const userText = document.getElementById('user-text');
 const computerText = document.getElementById('computer-text');
+let gameIsFinished = false;
 
 function handleClick() {
     fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
@@ -16,6 +17,15 @@ function handleClick() {
             remaining.textContent  = `Remaining cards: ${data.remaining}`
             userText.textContent = `User score: ${userScore}`
             computerText.textContent = `Computer score: ${computerScore}`
+
+            if(gameIsFinished){
+                computerScore = 0;
+                userScore = 0
+                computerText.textContent = `Computer score: ${computerScore}`
+                userText.textContent = `User score: ${userScore}`
+                document.getElementById('draw-2-cards').disabled = false;
+
+            }
         })
 }
 
@@ -46,7 +56,8 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                                 : computerScore < userScore ? 'user wins the game'
                                 : "It's a tie"  
                     
-                    gameStatus.textContent = winner                                               
+                    gameStatus.textContent = winner;
+                    gameIsFinished = true;                                        
                 }
 
                
