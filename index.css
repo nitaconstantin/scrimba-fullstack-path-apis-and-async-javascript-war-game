@@ -70,3 +70,8 @@ img{
     border-radius: 5px;
     border: 1px solid #000;
 }
+
+.game-status{
+    color: #fff;
+    margin: 0;
+}
