@@ -6,6 +6,8 @@ let computerScore= 0;
 let userScore = 0;
 const userText = document.getElementById('user-text');
 const computerText = document.getElementById('computer-text');
+
+const  cardSpans = document.getElementsByClassName('card');
 let gameIsFinished = false;
 
 function handleClick() {
@@ -24,14 +26,16 @@ function handleClick() {
                 computerText.textContent = `Computer score: ${computerScore}`
                 userText.textContent = `User score: ${userScore}`
                 document.getElementById('draw-2-cards').disabled = false;
-
+                gameStatus.textContent = 'Game of war';
+                for(let card of cardSpans){
+                    card.innerHTML = ''
+                }
             }
         })
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick)
 
-const  cardSpans = document.getElementsByClassName('card');
 document.getElementById('draw-2-cards').addEventListener('click', function(){
     let html = ''
     fetch(`https://apis.scrimba.com/deckofcards/api/deck/${deckId}/draw/?count=2`)
@@ -41,6 +45,7 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                 alert('First you need to press the new deck button')
             }else{
                 const cards = data.cards;
+                
                 remaining.textContent = `Remaining cards: ${data.remaining}`
                 for(let i = 0; i < cardSpans.length; i++){
                     cardSpans[i].innerHTML = `
@@ -85,6 +90,8 @@ function determineCardWinner(card1, card2){
         userScore++
         userText.textContent = `User score: ${userScore}`
     }
+
+    
     // console.log(cardWinner);  
     
 
