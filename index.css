@@ -16,7 +16,11 @@ body{
     margin: 0 auto;
     height: 85vh;
     position: relative;
-    z-index: 1
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
    
 
 }
@@ -52,12 +56,14 @@ body{
 }
 
 #cards-container{
-    height: inherit;
+    height: 70vh;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
     flex-direction: column;
     gap: 16px;
+    width: 100%;
+
 
 }
 
@@ -66,11 +72,25 @@ img{
     height: 150px;
 }
 
+.card-item{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: .5rem;
+}
+
 .card{
     width: 100px;
     height: 150px;
     border-radius: 5px;
     border: 1px solid #000;
+    display: block;
+   
+}
+
+.card-text{
+    color: #fff;
 }
 
 .game-status{
@@ -84,6 +104,9 @@ img{
     flex-direction: row;
     width: 100%;
     gap: 10px;
+    position: absolute;
+    top: 0;
+
     
 }
 

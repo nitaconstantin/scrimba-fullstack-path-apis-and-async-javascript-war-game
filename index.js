@@ -2,6 +2,11 @@ let deckId = 0;
 const cardsContainer = document.getElementById('cards-container');
 const gameStatus = document.querySelector('.game-status');
 const remaining = document.getElementById('remaining');
+let computerScore= 0;
+let userScore = 0;
+const userText = document.getElementById('user-text');
+const computerText = document.getElementById('computer-text');
+
 function handleClick() {
     fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
         .then(res => res.json())
@@ -9,18 +14,13 @@ function handleClick() {
             deckId = data.deck_id;
             console.log(`Id: ${deckId}`)
             remaining.textContent  = `Remaining cards: ${data.remaining}`
+            userText.textContent = `User score: ${userScore}`
+            computerText.textContent = `Computer score: ${computerScore}`
         })
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick)
-/**
- * Challenge:
- * 
- * Display the number of remaining cards when we request a new deck, 
- * not just when we draw the 2 cards.
- * 
- * Hint: check the data coming back from when we get a new deck.
- */
+
 const  cardSpans = document.getElementsByClassName('card');
 document.getElementById('draw-2-cards').addEventListener('click', function(){
     let html = ''
@@ -31,7 +31,6 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                 alert('First you need to press the new deck button')
             }else{
                 const cards = data.cards;
-                console.log(cards);
                 remaining.textContent = `Remaining cards: ${data.remaining}`
                 for(let i = 0; i < cardSpans.length; i++){
                     cardSpans[i].innerHTML = `
@@ -61,7 +60,13 @@ function determineCardWinner(card1, card2){
                                                         : card2IndexValue > card1IndexValue ? 'You win!'
                                                         : "War!";
     
-    
+    if(card1IndexValue > card2IndexValue){
+        computerScore++
+        computerText.textContent = `Computer score: ${computerScore}`
+    }else if(card1IndexValue < card2IndexValue){
+        userScore++
+        userText.textContent = `User score: ${userScore}`
+    }
     // console.log(cardWinner);  
     gameStatus.textContent = cardWinner;  
 
