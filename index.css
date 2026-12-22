@@ -89,5 +89,9 @@ img{
 
 #remaining{
     color: #fff;
-    
+
+}
+
+button:disabled{
+    cursor: not-allowed;
 }

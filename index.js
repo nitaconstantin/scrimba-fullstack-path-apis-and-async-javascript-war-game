@@ -8,10 +8,19 @@ function handleClick() {
         .then(data => {
             deckId = data.deck_id;
             console.log(`Id: ${deckId}`)
+            remaining.textContent  = `Remaining cards: ${data.remaining}`
         })
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick)
+/**
+ * Challenge:
+ * 
+ * Display the number of remaining cards when we request a new deck, 
+ * not just when we draw the 2 cards.
+ * 
+ * Hint: check the data coming back from when we get a new deck.
+ */
 const  cardSpans = document.getElementsByClassName('card');
 document.getElementById('draw-2-cards').addEventListener('click', function(){
     let html = ''
@@ -29,6 +38,12 @@ document.getElementById('draw-2-cards').addEventListener('click', function(){
                         <img src="${cards[i].image}"/>
                     `
                 }
+
+                if(data.remaining === 0){
+                    document.getElementById('draw-2-cards').disabled = true;
+                }
+
+               
 
                 determineCardWinner(data.cards[0], data.cards[1]);
             }
